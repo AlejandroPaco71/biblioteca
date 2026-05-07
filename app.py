@@ -26,7 +26,7 @@ class Autor(db.Model):
     libro = db.relationship('Libro', back_populates='autor', cascade="all, delete-orphan")
     
     def __repr__(self):
-        return f"Libro: nombre = {self.titulo}, nacionalidad = {self.nacionalidad}"
+        return f"Autor: nombre = {self.nombre}, nacionalidad = {self.nacionalidad}"
     
     
 
@@ -57,7 +57,7 @@ class Genero(db.Model):
     libros = db.relationship('Libro',secondary=libro_genero, back_populates='generos')
     
     def __repr__(self):
-        return f"Libro: nombre = {self.titulo}, nacionalidad = {self.nacionalidad}"
+        return f"Genero: tipo = {self.nombre}"
 
 
 #funcion para iniciar la base dedatos
@@ -65,7 +65,47 @@ def init_db():
     with app.app_context():
         db.create_all()
         print("Base de datos creado satisfactoriamente")
+
+
+def insertar_datos():
+    with app.app_context():
+        # Creamos autores
+        a1 = Autor(nombre="Gabriel García Márquez", nacionalidad="Colombiana")
+        a2 = Autor(nombre="J.R.R. Tolkien", nacionalidad="Británica")
+        a3 = Autor(nombre="Isabel Allende", nacionalidad="Chilena")
+        a4 = Autor(nombre="Stephen King", nacionalidad="Estadounidense")
+
+        # Creamos géneros
+        g1 = Genero(nombre="Realismo Mágico")
+        g2 = Genero(nombre="Fantasía")
+        g3 = Genero(nombre="Novela")
+        g4 = Genero(nombre="Aventura")
+        g5 = Genero(nombre="Drama")
+        g6 = Genero(nombre="Horror")
+
+        # Creamos libros (asignando el objeto autor directamente)
+        l1 = Libro(titulo="Cien Años de Soledad", anio=1967, autor=a1)
+        l2 = Libro(titulo="El Hobbit", anio=1937, autor=a2)
+        l3 = Libro(titulo="La Casa de los Espíritus", anio=1982, autor=a3)
+        l4 = Libro(titulo="It (Eso)", anio=1986, autor=a4)
+        l5 = Libro(titulo="El Silmarillion", anio=1977, autor=a2)
+
+        # Asociaciones Libro-Género (Relación N a M)
+        l1.generos.extend([g1, g3, g5])      
+        l2.generos.extend([g2, g4])          
+        l3.generos.extend([g1, g5])          
+        l4.generos.extend([g6, g3])          
+        l5.generos.append(g2)                
+
+        # Guardamos en la base de datos 
+        db.session.add_all([a1, a2, a3, a4, g1, g2, g3, g4, g5, g6, l1, l2, l3, l4, l5])
+        db.session.commit()
         
+        print("Se inserto datos a la base de datos con éxito!")
+
+
+    
         
 if __name__ == "__main__":
-    init_db()
+    #init_db()
+    insertar_datos()
