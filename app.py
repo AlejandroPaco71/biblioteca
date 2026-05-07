@@ -103,9 +103,28 @@ def insertar_datos():
         
         print("Se inserto datos a la base de datos con éxito!")
 
+def consultar_datos():
+    with app.app_context():
+        print("\n ------- Listar Autores y sus Obras ----------")
+        autores = Autor.query.all()
+        for autor in autores:
+            print(f"\n  {autor} \n Sus libros son: ")
+            for libro in autor.libro:
+                print(f"  + {libro.titulo}")
+                
+        print("\n ---------- Listar Generos y sus Libros ----------")
+        generos = Genero.query.all()
+        for genero in generos:
+            print(f"\n {genero} \n Pertenecen: ")
+            for libro in genero.libros:
+                print(f"   + {libro}")
+                
+
 
     
         
 if __name__ == "__main__":
     #init_db()
-    insertar_datos()
+    #insertar_datos()
+    consultar_datos()
+    
