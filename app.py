@@ -27,8 +27,6 @@ class Autor(db.Model):
     
     def __repr__(self):
         return f"Autor: nombre = {self.nombre}, nacionalidad = {self.nacionalidad}"
-    
-    
 
 class Libro(db.Model):
     __tablename__ = "libros"
@@ -119,12 +117,35 @@ def consultar_datos():
             for libro in genero.libros:
                 print(f"   + {libro}")
                 
+def actualizar_datos():
+    with app.app_context():
+        print("\n ------- Actualizacion de libros -----------")
+        #actualizamos el libro dell id = 1
+        libro = Libro.query.filter_by(id=1).first()
+        if libro:
+            libro.titulo = "Ciudad de perros"
+            db.session.commit()
+            print("Se actualizo el titulo del libro")
+        else:
+            print("No se encontro el libro")
 
+def eliminar_datos():
+    with app.app_context():
+        print("\n ---------- Eliminacion de un Autor -------------")
+        #Eliminamos al autor con id 2
+        autor = Autor.query.filter_by(id=2).first()
+        if autor:
+            db.session.delete(autor)
+            db.session.commit()
+            print("Se elimino al Autor")
+        else:
+            print("No se encontro al Autor")
 
     
         
 if __name__ == "__main__":
     #init_db()
     #insertar_datos()
-    consultar_datos()
-    
+    #consultar_datos()
+    #actualizar_datos()
+    eliminar_datos()
